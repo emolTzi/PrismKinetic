@@ -1,0 +1,41 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'io.github.emoltzi.prismkinetic'
+version = '0.7.0'
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+neoForge {
+    version = '21.1.250'
+    mods { prismkinetic { sourceSet sourceSets.main } }
+}
+repositories { mavenCentral() }
+dependencies {
+    testImplementation files(sourceSets.main.compileClasspath)
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from('LICENSE') { into 'META-INF' }
+}
+test {
+    useJUnitPlatform()
+    testLogging { events 'failed', 'skipped'; exceptionFormat = 'full' }
+}
+publishing {
+    publications { library(MavenPublication) { from components.java } }
+}
+
+// Opt in with -PveilApi=/absolute/path/to/veil-neoforge.jar. Never bundled.
+if (providers.gradleProperty('veilApi').isPresent()) {
+    sourceSets.main.java.srcDir 'src/veil/java'
+    dependencies { compileOnly files(providers.gradleProperty('veilApi').get()) }
+}

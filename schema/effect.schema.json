@@ -1,0 +1,721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prism effect v1",
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "offset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offsetPx": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -256,
+              "maximum": 256
+            },
+            {
+              "type": "number",
+              "minimum": -256,
+              "maximum": 256
+            },
+            {
+              "type": "number",
+              "minimum": -256,
+              "maximum": 256
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "offsetPx"
+      ]
+    },
+    "ribbon": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "ribbon"
+        },
+        "clock": {
+          "const": "pose"
+        },
+        "on": {
+          "const": "swing"
+        },
+        "pair": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "$ref": "#/$defs/name"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "windowMs": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "tailMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 160
+        },
+        "material": {
+          "const": "moon_edge"
+        },
+        "fallback": {
+          "const": "authored_arc"
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "on",
+        "pair",
+        "windowMs",
+        "tailMs",
+        "material",
+        "fallback"
+      ]
+    },
+    "ring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "ring"
+        },
+        "clock": {
+          "const": "cue"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "on": {
+          "const": "confirmed_hit"
+        },
+        "at": {
+          "const": "event.hit"
+        },
+        "axis": {
+          "const": "event.normal"
+        },
+        "curve": {
+          "const": "ease_out_cubic"
+        },
+        "radiusBlocks": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 32
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 32
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "durationMs",
+        "on",
+        "at",
+        "axis",
+        "curve",
+        "radiusBlocks"
+      ]
+    },
+    "chip": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "chip"
+        },
+        "clock": {
+          "const": "cue"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "on": {
+          "const": "confirmed_hit"
+        },
+        "at": {
+          "const": "event.hit"
+        },
+        "counts": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 128
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 512
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1024
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "durationMs",
+        "on",
+        "at",
+        "counts"
+      ]
+    },
+    "spark": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "spark"
+        },
+        "clock": {
+          "const": "cue"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "on": {
+          "const": "confirmed_hit"
+        },
+        "at": {
+          "const": "event.hit"
+        },
+        "counts": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 128
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 512
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1024
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "durationMs",
+        "on",
+        "at",
+        "counts"
+      ]
+    },
+    "point_light": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "point_light"
+        },
+        "clock": {
+          "const": "cue"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "on": {
+          "const": "confirmed_hit"
+        },
+        "at": {
+          "const": "event.hit"
+        },
+        "requires": {
+          "const": "veilLight"
+        },
+        "fallback": {
+          "const": "local_glow"
+        },
+        "radiusBlocks": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 48
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "durationMs",
+        "on",
+        "at",
+        "requires",
+        "fallback",
+        "radiusBlocks"
+      ]
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "impact"
+        },
+        "clock": {
+          "const": "cue"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 33,
+          "maximum": 66
+        },
+        "on": {
+          "const": "confirmed_hit"
+        },
+        "at": {
+          "const": "event.hit"
+        },
+        "fallback": {
+          "const": "radial_lines"
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "durationMs",
+        "on",
+        "at",
+        "fallback"
+      ]
+    },
+    "beam": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "beam"
+        },
+        "clock": {
+          "const": "cue"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "on": {
+          "const": "cast"
+        },
+        "radiusBlocks": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 48
+        },
+        "material": {
+          "const": "axial_flow"
+        },
+        "fallback": {
+          "const": "atlas"
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "durationMs",
+        "on",
+        "radiusBlocks",
+        "material",
+        "fallback"
+      ]
+    },
+    "dome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "dome"
+        },
+        "clock": {
+          "const": "cue"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "on": {
+          "const": "cast"
+        },
+        "radiusBlocks": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 48
+        },
+        "material": {
+          "const": "fresnel_dome"
+        },
+        "fallback": {
+          "const": "atlas"
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "durationMs",
+        "on",
+        "radiusBlocks",
+        "material",
+        "fallback"
+      ]
+    },
+    "interference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "priority": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "type": {
+          "const": "interference"
+        },
+        "clock": {
+          "const": "cue"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "on": {
+          "const": "reaction"
+        },
+        "radiusBlocks": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 48
+        },
+        "material": {
+          "const": "ion_seam"
+        },
+        "fallback": {
+          "const": "atlas"
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "type",
+        "clock",
+        "durationMs",
+        "on",
+        "radiusBlocks",
+        "material",
+        "fallback"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z][a-z0-9_]{0,63}$"
+    },
+    "seed": {
+      "const": "instance"
+    },
+    "slot": {
+      "enum": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "model": {
+      "$ref": "#/$defs/name"
+    },
+    "bone": {
+      "type": "string",
+      "pattern": "^(/[A-Za-z0-9_.-]+){1,48}$"
+    },
+    "sockets": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/offset"
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/ribbon"
+          },
+          {
+            "$ref": "#/$defs/ring"
+          },
+          {
+            "$ref": "#/$defs/chip"
+          },
+          {
+            "$ref": "#/$defs/spark"
+          },
+          {
+            "$ref": "#/$defs/point_light"
+          },
+          {
+            "$ref": "#/$defs/impact"
+          },
+          {
+            "$ref": "#/$defs/beam"
+          },
+          {
+            "$ref": "#/$defs/dome"
+          },
+          {
+            "$ref": "#/$defs/interference"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "seed",
+    "tracks"
+  ],
+  "dependentRequired": {
+    "model": [
+      "bone",
+      "sockets"
+    ],
+    "bone": [
+      "model",
+      "sockets"
+    ],
+    "sockets": [
+      "model",
+      "bone"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tracks": {
+            "contains": {
+              "$ref": "#/$defs/ribbon"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "model",
+          "bone",
+          "sockets"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "slot"
+          ]
+        }
+      }
+    }
+  ]
+}

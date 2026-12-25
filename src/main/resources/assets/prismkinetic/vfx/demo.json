@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "prismkinetic:demo",
+  "seed": "instance",
+  "model": "demo_fighter",
+  "bone": "/root/pelvis/waist/chest/right_clavicle/right_arm/right_forearm/right_hand/right_socket",
+  "sockets": {
+    "base": {"offsetPx": [0, 0, 0]},
+    "edge": {"offsetPx": [0, 0, -22]}
+  },
+  "tracks": [
+    {"id":"cut","type":"ribbon","on":"swing","clock":"pose","priority":"core","color":"#77ffff","pair":["base","edge"],"windowMs":[0, 240],"tailMs":130,"material":"moon_edge","fallback":"authored_arc"},
+    {"id":"ring","type":"ring","on":"confirmed_hit","clock":"cue","priority":"core","color":"#44cbff","at":"event.hit","axis":"event.normal","durationMs":520,"radiusBlocks":[0.1, 2.4],"curve":"ease_out_cubic"},
+    {"id":"sparks","type":"spark","on":"confirmed_hit","clock":"cue","priority":"detail","at":"event.hit","durationMs":480,"counts":[8, 24, 40]},
+    {"id":"debris","type":"chip","on":"confirmed_hit","clock":"cue","priority":"detail","at":"event.hit","durationMs":680,"counts":[5, 16, 24]},
+    {"id":"light","type":"point_light","on":"confirmed_hit","clock":"cue","priority":"detail","at":"event.hit","durationMs":250,"radiusBlocks":6,"requires":"veilLight","fallback":"local_glow"}
+  ]
+}

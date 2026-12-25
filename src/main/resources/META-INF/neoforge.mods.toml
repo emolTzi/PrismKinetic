@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="LGPL-3.0-or-later"
+[[mods]]
+modId="prismkinetic"
+version="0.7.0"
+displayName="PrismKinetic"
+displayURL="https://github.com/emolTzi/PrismKinetic"
+description="Client-side procedural effects and articulated motion for NeoForge."
+[[dependencies.prismkinetic]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.250,21.2)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.prismkinetic]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
